@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { projects } from "../../data";
 import { createClient } from "../../../lib/supabase/server";
@@ -7,7 +8,7 @@ export function generateStaticParams() {
   return projects.map(project => ({ slug: project.slug }));
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+async function ProjectContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   let project = projects.find(item => item.slug === slug);
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
@@ -50,5 +51,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div><span>Technologies</span><strong>{project.technologies.join(" · ")}</strong></div>
       </div>
     </main>
+  );
+}
+
+export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<main className="loading-page" aria-label="Loading project" />}>
+      <ProjectContent params={params} />
+    </Suspense>
   );
 }

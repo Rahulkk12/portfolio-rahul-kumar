@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowDown, ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { getPortfolioData } from "../lib/portfolio-data";
 import ContactForm from "./ContactForm";
 
-export default async function Home() {
+async function HomeContent() {
   const { certificates, profile, projects, skillGroups } = await getPortfolioData();
   return (
     <main>
@@ -166,5 +167,13 @@ export default async function Home() {
 
       <footer><p>© 2026 Rahul Kumar</p><a href="#top">Back to top <ArrowUpRight size={14} /></a></footer>
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<main className="loading-page" aria-label="Loading portfolio" />}>
+      <HomeContent />
+    </Suspense>
   );
 }
