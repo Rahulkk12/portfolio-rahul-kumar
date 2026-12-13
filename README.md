@@ -32,4 +32,10 @@ The contact API validates name, email, message, and honeypot values. Configure a
 
 ## Deployment
 
-Push to GitHub, import in Vercel, add environment variables, deploy, then configure the custom domain and DNS.
+1. Create a GitHub repository and push this project.
+2. Import the repository in Vercel.
+3. Set all variables from `.env.example` in Vercel Project Settings.
+4. Deploy.
+5. Configure the custom domain and DNS in Vercel.
+
+Never commit `.env.local` or any Supabase service-role key.
