@@ -36,6 +36,16 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ta
   return NextResponse.json({ data });
 }
 
+export async function GET(_request: NextRequest, context: { params: Promise<{ table: string }> }) {
+  const { table } = await context.params;
+  if (!allowedTables.has(table)) return NextResponse.json({ error: "Invalid resource" }, { status: 400 });
+  const supabase = await requireAdmin();
+  if (!supabase) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const { data, error } = await supabase.from(table).select("*").order("created_at", { ascending: false });
+  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  return NextResponse.json({ data });
+}
+
 export async function DELETE(request: NextRequest, context: { params: Promise<{ table: string }> }) {
   const { table } = await context.params;
   if (!allowedTables.has(table)) return NextResponse.json({ error: "Invalid resource" }, { status: 400 });
