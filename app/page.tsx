@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { getPortfolioData } from "../lib/portfolio-data";
+import ContactForm from "./ContactForm";
 
 export default async function Home() {
   const { certificates, profile, projects, skillGroups } = await getPortfolioData();
@@ -151,7 +152,7 @@ export default async function Home() {
           <p className="eyebrow"><span /> Start a conversation</p>
           <h2>Have an idea?<br /><em>Let&apos;s build it.</em></h2>
         </div>
-        <a className="contact-mail" href={`mailto:${profile.email}`}><Mail size={21} />{profile.email}<ArrowUpRight size={21} /></a>
+        <ContactForm />
         <div className="contact-meta">
           <p><MapPin size={16} /> {profile.location}</p>
           <p><Phone size={16} /> {profile.phone}</p>
